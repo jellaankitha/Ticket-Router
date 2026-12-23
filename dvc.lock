@@ -1,0 +1,88 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: src/prepare.py
+      hash: md5
+      md5: 320b3f61e63f83a6b01c537de96b6081
+      size: 1895
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.test_size: 0.2
+    outs:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: aa8ab3da2e3e5fba63e9f19dac7124ed
+      size: 1829217
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 13086cd65200c28b812366cca77d285b
+      size: 7443651
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: aa8ab3da2e3e5fba63e9f19dac7124ed
+      size: 1829217
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 13086cd65200c28b812366cca77d285b
+      size: 7443651
+    - path: src/baseline.py
+      hash: md5
+      md5: 4ffe075d51a8a503437c0439a7f13b22
+      size: 2012
+    outs:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: df277f1c7bf17b3c4db122b76f8cccdd
+      size: 74
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: aa8ab3da2e3e5fba63e9f19dac7124ed
+      size: 1829217
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 13086cd65200c28b812366cca77d285b
+      size: 7443651
+    - path: src/features.py
+      hash: md5
+      md5: 80219f5db98d2993160a2f3cd520b4e6
+      size: 1204
+    - path: src/model.py
+      hash: md5
+      md5: b17383a7122d1eb6289cad93fb1adb43
+      size: 538
+    - path: src/train.py
+      hash: md5
+      md5: bfc0e2fba42a25560ad22f9b314adf6e
+      size: 6047
+    params:
+      params.yaml:
+        model.batch_size: 32
+        model.embedding_dim: 50
+        model.epochs: 10
+        model.learning_rate: 0.5
+    outs:
+    - path: metrics/fasttext.json
+      hash: md5
+      md5: 420f452898206fb9f0da0231002e64d4
+      size: 126
+    - path: models/config.json
+      hash: md5
+      md5: 6eed082277932e16e169df746dfc0499
+      size: 268
+    - path: models/featurizer.json
+      hash: md5
+      md5: 456d9e681723be5ca33b02e99537eff0
+      size: 27
+    - path: models/model.pt
+      hash: md5
+      md5: a1a428ef12ba18abde685fd55f8e10cd
+      size: 52432079

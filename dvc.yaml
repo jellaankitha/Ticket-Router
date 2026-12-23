@@ -1,0 +1,42 @@
+
+stages:
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - src/prepare.py
+    params:
+      - data.test_size
+      - data.random_state
+    outs:
+      - data/prepared/train.csv
+      - data/prepared/test.csv
+
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+      - src/baseline.py
+      - data/prepared/train.csv
+      - data/prepared/test.csv
+    outs:
+      - metrics/baseline.json
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/features.py
+      - src/model.py
+      - data/prepared/train.csv
+      - data/prepared/test.csv
+    params:
+      - model.embedding_dim
+      - model.epochs
+      - model.learning_rate
+      - model.batch_size
+    outs:
+      - models/model.pt
+      - models/featurizer.json
+      - models/config.json
+    metrics:
+      - metrics/fasttext.json

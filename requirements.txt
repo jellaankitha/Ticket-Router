@@ -1,0 +1,12 @@
+
+torch
+pandas
+scikit-learn
+PyYAML
+datasets
+mlflow
+dvc
+evidently
+httpx
+pytest
+ruff
