@@ -1,3 +1,5 @@
 /model.pt
 /featurizer.json
 /config.json
+/improved_model.joblib
+/improved_vectorizer.joblib

@@ -86,3 +86,31 @@ stages:
       hash: md5
       md5: a1a428ef12ba18abde685fd55f8e10cd
       size: 52432079
+  improved_baseline:
+    cmd: python -m src.improved_baseline
+    deps:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: aa8ab3da2e3e5fba63e9f19dac7124ed
+      size: 1829217
+    - path: data/prepared/train.csv
+      hash: md5
+      md5: 13086cd65200c28b812366cca77d285b
+      size: 7443651
+    - path: src/improved_baseline.py
+      hash: md5
+      md5: 29cbe11b48076ef68c6e4b8f96eb21fc
+      size: 1894
+    outs:
+    - path: metrics/improved_baseline.json
+      hash: md5
+      md5: ab6e63e4b4c9b21066db7b58fd6a1337
+      size: 74
+    - path: models/improved_model.joblib
+      hash: md5
+      md5: ffb75d2d05b5d0810020a02ea0329e97
+      size: 2401159
+    - path: models/improved_vectorizer.joblib
+      hash: md5
+      md5: 2470f64c42f701b7d6dfe677c54282ae
+      size: 2173191
