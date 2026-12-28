@@ -14,8 +14,8 @@ from src.tracking import setup_tracking
 
 setup_tracking()
 
-train = pd.read_csv("/content/Ticket-Router/data/prepared/train.csv")
-test = pd.read_csv("/content/Ticket-Router/data/prepared/test.csv")
+train = pd.read_csv("/content/ticketrouter-guide/data/prepared/train.csv")
+test = pd.read_csv("/content/ticketrouter-guide/data/prepared/test.csv")
 
 vectorizer = TfidfVectorizer(
     ngram_range=(1, 2),
@@ -41,18 +41,18 @@ with mlflow.start_run(run_name="improved-logistic-regression"):
     accuracy = accuracy_score(test["label"], predictions)
     macro_f1 = f1_score(test["label"], predictions, average="macro")
 
-    Path("/content/Ticket-Router/models").mkdir(exist_ok=True)
-    Path("/content/Ticket-Router/metrics").mkdir(exist_ok=True)
+    Path("/content/ticketrouter-guide/models").mkdir(exist_ok=True)
+    Path("/content/ticketrouter-guide/metrics").mkdir(exist_ok=True)
 
-    joblib.dump(model, "/content/Ticket-Router/models/improved_model.joblib")
-    joblib.dump(vectorizer, "/content/Ticket-Router/models/improved_vectorizer.joblib")
+    joblib.dump(model, "/content/ticketrouter-guide/models/improved_model.joblib")
+    joblib.dump(vectorizer, "/content/ticketrouter-guide/models/improved_vectorizer.joblib")
 
     results = {
         "accuracy": float(accuracy),
         "macro_f1": float(macro_f1)
     }
 
-    with open("/content/Ticket-Router/metrics/improved_baseline.json", "w") as f:
+    with open("/content/ticketrouter-guide/metrics/improved_baseline.json", "w") as f:
         json.dump(results, f, indent=4)
 
     mlflow.log_param("C", 4.0)

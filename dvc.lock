@@ -99,8 +99,8 @@ stages:
       size: 7443651
     - path: src/improved_baseline.py
       hash: md5
-      md5: 29cbe11b48076ef68c6e4b8f96eb21fc
-      size: 1894
+      md5: 1e5f8d10be11b547638f2cd592df665e
+      size: 1929
     outs:
     - path: metrics/improved_baseline.json
       hash: md5
