@@ -1,0 +1,23 @@
+import joblib
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+MODEL_PATH = BASE_DIR / "models" / "improved_model.joblib"
+VECTORIZER_PATH = BASE_DIR / "models" / "improved_vectorizer.joblib"
+
+model = joblib.load(MODEL_PATH)
+vectorizer = joblib.load(VECTORIZER_PATH)
+
+
+def predict_ticket(text):
+    features = vectorizer.transform([text])
+    prediction = model.predict(features)[0]
+
+    probabilities = model.predict_proba(features)[0]
+    confidence = float(max(probabilities))
+
+    return {
+        "category": str(prediction),
+        "confidence": confidence
+    }
